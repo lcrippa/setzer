@@ -29,7 +29,6 @@ class WorkspacePresenter(object):
         self.main_window = ServiceLocator.get_main_window()
         self.settings = ServiceLocator.get_settings()
 
-        self.workspace.connect('new_document', self.on_new_document)
         self.workspace.connect('document_removed', self.on_document_removed)
         self.workspace.connect('new_active_document', self.on_new_active_document)
         self.workspace.connect('new_inactive_document', self.on_new_inactive_document)
@@ -53,18 +52,12 @@ class WorkspacePresenter(object):
         if item == 'color_scheme':
             self.update_colors()
 
-    def on_new_document(self, workspace, document):
-        self.main_window.document_stack.append_page(document.view)
-
     def on_document_removed(self, workspace, document):
-        self.main_window.document_stack.remove_page(self.main_window.document_stack.page_num(document.view))
-
         if self.workspace.active_document == None:
             self.main_window.mode_stack.set_visible_child_name('welcome_screen')
 
     def on_new_active_document(self, workspace, document):
         self.main_window.mode_stack.set_visible_child_name('documents')
-        self.main_window.document_stack.set_current_page(self.main_window.document_stack.page_num(document.view))
         self.focus_active_document()
 
         if document.is_latex_document():

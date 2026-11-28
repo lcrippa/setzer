@@ -226,6 +226,7 @@
 ./setzer/workspace/welcome_screen/welcome_screen.py
 ./setzer/workspace/welcome_screen/welcome_screen_viewgtk.py
 ./setzer/workspace/workspace_controller.py
+./setzer/workspace/document_tabs/document_tabs.py
 ./setzer/workspace/workspace_presenter.py
 ./setzer/workspace/workspace.py
 ./setzer/workspace/workspace_viewgtk.py

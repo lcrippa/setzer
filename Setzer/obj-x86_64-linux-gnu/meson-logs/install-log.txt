@@ -48,6 +48,8 @@
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/shortcutsbar/shortcutsbar_viewgtk.py
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/shortcutsbar/shortcutsbar.py
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/shortcutsbar/__init__.py
+/home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/document_tabs/document_tabs.py
+/home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/document_tabs/__init__.py
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/sidebar/sidebar.py
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/sidebar/__init__.py
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/sidebar/sidebar_viewgtk.py
@@ -1183,6 +1185,7 @@
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/actions
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/context_menu
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/sidebar
+/home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/document_tabs
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/shortcutsbar
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/headerbar
 /home/lorenzo/tools/frankendebian/setzer/Setzer/debian/setzer/usr/lib/python3/dist-packages/setzer/workspace/help_panel

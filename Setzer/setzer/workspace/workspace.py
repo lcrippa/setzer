@@ -31,6 +31,7 @@ import setzer.workspace.preview_panel.preview_panel as preview_panel
 import setzer.workspace.help_panel.help_panel as help_panel
 import setzer.workspace.welcome_screen.welcome_screen as welcome_screen
 import setzer.workspace.headerbar.headerbar as headerbar
+import setzer.workspace.document_tabs.document_tabs as document_tabs
 import setzer.workspace.sidebar.sidebar as sidebar
 import setzer.workspace.shortcutsbar.shortcutsbar as shortcutsbar
 import setzer.workspace.build_log.build_log as build_log
@@ -72,6 +73,7 @@ class Workspace(Observable):
         self.shortcutsbar = shortcutsbar.Shortcutsbar(self)
         self.context_menu = context_menu.ContextMenu(self)
         self.presenter = workspace_presenter.WorkspacePresenter(self)
+        self.document_tabs = document_tabs.DocumentTabs(self)
         self.headerbar = headerbar.Headerbar(self)
         self.preview_panel = preview_panel.PreviewPanel(self)
         self.help_panel = help_panel.HelpPanel(self)

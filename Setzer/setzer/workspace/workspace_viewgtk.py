@@ -47,16 +47,19 @@ class MainWindow(Adw.ApplicationWindow):
     def create_widgets(self):
         self.shortcutsbar = shortcutsbar_view.Shortcutsbar()
 
-        self.document_stack = Gtk.Notebook()
-        self.document_stack.set_show_tabs(False)
-        self.document_stack.set_show_border(False)
-        self.document_stack.set_scrollable(True)
-        self.document_stack.set_size_request(550, -1)
-        self.document_stack.set_vexpand(True)
+        self.tab_view = Adw.TabView()
+        self.tab_view.set_vexpand(True)
+        self.tab_view.set_size_request(550, -1)
+
+        self.tab_bar = Adw.TabBar()
+        self.tab_bar.set_view(self.tab_view)
+        self.tab_bar.set_autohide(True)
+        self.tab_bar.set_expand_tabs(False)
 
         self.document_stack_wrapper = Gtk.Box.new(Gtk.Orientation.VERTICAL, 0)
+        self.document_stack_wrapper.append(self.tab_bar)
         self.document_stack_wrapper.append(self.shortcutsbar)
-        self.document_stack_wrapper.append(self.document_stack)
+        self.document_stack_wrapper.append(self.tab_view)
 
         self.build_log = build_log_view.BuildLogView()
         self.build_log_paned = animated_paned.AnimatedVPaned(self.document_stack_wrapper, self.build_log, False)
