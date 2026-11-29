@@ -36,7 +36,7 @@ class PreviewPanelView(Gtk.Box):
         self.zoom_out_button.set_can_focus(False)
         self.zoom_out_button.get_style_context().add_class('scbar')
 
-        self.zoom_level_label = FixedWidthLabel(66)
+        self.zoom_level_label = FixedWidthLabel(120)
         self.zoom_level_label.get_style_context().add_class('zoom-level-button')
 
         self.zoom_level_popover = PopoverManager.create_popover('preview_zoom_level')

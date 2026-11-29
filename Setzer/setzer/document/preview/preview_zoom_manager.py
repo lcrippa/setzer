@@ -78,6 +78,19 @@ class PreviewZoomManager(Observable):
             self.zoom_set = False
         self.set_zoom_level_auto_offset(zoom_level)
 
+    def is_fit_to_width(self):
+        return self.is_zoom_level(self.zoom_level_fit_to_width)
+
+    def is_fit_to_text_width(self):
+        return self.is_zoom_level(self.zoom_level_fit_to_text_width)
+
+    def is_fit_to_height(self):
+        return self.is_zoom_level(self.zoom_level_fit_to_height)
+
+    def is_zoom_level(self, level):
+        if level == None or self.zoom_level == None: return False
+        return abs(self.zoom_level - level) < 0.0005
+
     def zoom_in(self):
         try:
             zoom_level = min([level for level in self.get_list_of_zoom_levels() if level > self.zoom_level])
@@ -89,7 +102,7 @@ class PreviewZoomManager(Observable):
         try:
             zoom_level = max([level for level in self.get_list_of_zoom_levels() if level < self.zoom_level])
         except ValueError:
-            zoom_level = min(self.zoom_levels)
+            zoom_level = min(self.get_list_of_zoom_levels())
         self.set_zoom_level_auto_offset(zoom_level)
 
     def get_list_of_zoom_levels(self):

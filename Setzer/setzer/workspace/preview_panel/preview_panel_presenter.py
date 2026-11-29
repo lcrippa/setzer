@@ -86,6 +86,8 @@ class PreviewPanelPresenter(object):
 
     def on_layout_changed(self, preview):
         self.update_label()
+        if self.document != None:
+            self.update_zoom_level()
 
     def on_zoom_level_changed(self, preview):
         self.update_label()
@@ -133,7 +135,15 @@ class PreviewPanelPresenter(object):
     def update_zoom_level(self):
         zoom_level = self.document.preview.zoom_manager.get_zoom_level()
 
+        manager = self.document.preview.zoom_manager
         if zoom_level != None:
-            self.view.zoom_level_label.set_text('{0:.1f}%'.format(zoom_level * 100))
+            if manager.is_fit_to_width():
+                self.view.zoom_level_label.set_text(_('Fit to Width'))
+            elif manager.is_fit_to_text_width():
+                self.view.zoom_level_label.set_text(_('Fit to Text Width'))
+            elif manager.is_fit_to_height():
+                self.view.zoom_level_label.set_text(_('Fit to Height'))
+            else:
+                self.view.zoom_level_label.set_text('{0:.1f}%'.format(zoom_level * 100))
 
 

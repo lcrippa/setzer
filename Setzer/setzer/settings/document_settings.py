@@ -51,6 +51,7 @@ class DocumentSettings():
         xoffset = document_data['xoffset']
         yoffset = document_data['yoffset']
         zoom_level = document_data['zoom_level']
+        fit_to_width = document_data.get('fit_to_width', True)
 
         if pdf_filename == None: return
         if not os.path.isfile(pdf_filename): return
@@ -60,6 +61,9 @@ class DocumentSettings():
         document.preview.set_pdf_filename(pdf_filename)
         document.preview.zoom_manager.set_zoom_level(zoom_level)
         document.preview.scroll_to_position(xoffset, yoffset)
+        if fit_to_width:
+            # was in fit-to-width mode: fit again to the current window size
+            document.preview.zoom_manager.zoom_set = False
 
     def save_document_state(document):
         if document.filename == None: return
@@ -78,6 +82,8 @@ class DocumentSettings():
         document_data['xoffset'] = document.preview.view.content.scrolling_offset_x
         document_data['yoffset'] = document.preview.view.content.scrolling_offset_y
         document_data['zoom_level'] = document.preview.zoom_manager.zoom_level
+        zoom_manager = document.preview.zoom_manager
+        document_data['fit_to_width'] = zoom_manager.is_fit_to_width() or not zoom_manager.zoom_set
 
         filename = base64.urlsafe_b64encode(str.encode(document.filename)).decode()
         if document.filename != None:
