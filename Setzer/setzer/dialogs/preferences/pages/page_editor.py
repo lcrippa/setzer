@@ -55,7 +55,9 @@ class PageEditor(object):
 
     def init_spellchecking(self):
         languages = spellchecking.get_languages()
-        self.view.spelling_box.set_visible(len(languages) > 0)
+        self.view.spelling_box.set_visible(spellchecking.is_available())
+        self.view.spelling_language_label.set_visible(len(languages) > 0)
+        self.view.spelling_language_dropdown.set_visible(len(languages) > 0)
 
         self.spelling_language_codes = [''] + [code for code, name in languages]
         self.view.spelling_language_dropdown.set_model(Gtk.StringList.new([_('System default')] + [name for code, name in languages]))
@@ -153,12 +155,12 @@ class PageEditorView(Gtk.Box):
         self.option_spellchecking = Gtk.CheckButton.new_with_label(_('Enable spellchecking'))
         self.spelling_box.append(self.option_spellchecking)
 
-        label = Gtk.Label()
-        label.set_markup(_('Language:'))
-        label.set_xalign(0)
-        label.set_margin_top(18)
-        label.set_margin_bottom(6)
-        self.spelling_box.append(label)
+        self.spelling_language_label = Gtk.Label()
+        self.spelling_language_label.set_markup(_('Language:'))
+        self.spelling_language_label.set_xalign(0)
+        self.spelling_language_label.set_margin_top(18)
+        self.spelling_language_label.set_margin_bottom(6)
+        self.spelling_box.append(self.spelling_language_label)
         self.spelling_language_dropdown = Gtk.DropDown()
         self.spelling_language_dropdown.set_halign(Gtk.Align.START)
         self.spelling_box.append(self.spelling_language_dropdown)

@@ -17,7 +17,7 @@
 
 import gi
 gi.require_version('Gtk', '4.0')
-from gi.repository import Gtk, GLib
+from gi.repository import Gtk
 
 try:
     gi.require_version('Spelling', '1')
@@ -39,7 +39,9 @@ def get_languages():
     if provider == None: return []
 
     languages = provider.list_languages()
-    result = [(languages.get_item(i).get_code(), languages.get_item(i).get_name()) for i in range(languages.get_n_items())]
+    if hasattr(languages, 'get_n_items'):
+        languages = [languages.get_item(i) for i in range(languages.get_n_items())]
+    result = [(language.get_code(), language.get_name()) for language in languages]
     return sorted(result, key=lambda language: language[1])
 
 
@@ -50,6 +52,7 @@ class Spellchecking(object):
         self.document = document
         self.settings = ServiceLocator.get_settings()
         self.adapter = None
+        self.word = None
 
         if Spelling == None or not document.is_latex_document(): return
 
@@ -72,6 +75,7 @@ class Spellchecking(object):
             self.adapter.set_enabled(value)
         if (section, item) == ('preferences', 'spelling_language'):
             self.set_language(value)
+            self.adapter.invalidate_all()
 
     def set_language(self, code):
         if code == '':
@@ -84,31 +88,53 @@ class Spellchecking(object):
         return self.adapter != None and self.adapter.get_enabled()
 
     def update_at_position(self, x, y):
-        ''' Move cursor to (x, y) in the source view, return True if the word there is misspelled. '''
+        ''' Look up the word at (x, y) in the source view, return True if it is misspelled. '''
 
+        self.word = None
         buffer = self.document.source_buffer
         if buffer.get_has_selection(): return False
 
         view = self.document.source_view
         buffer_x, buffer_y = view.window_to_buffer_coords(Gtk.TextWindowType.WIDGET, int(x), int(y))
-        found, location = view.get_iter_at_location(buffer_x, buffer_y)
+        found, start = view.get_iter_at_location(buffer_x, buffer_y)
         if not found: return False
 
-        buffer.place_cursor(location)
-        self.adapter.update_corrections()
-        return self.adapter.get_action_enabled('add')
+        if not start.starts_word():
+            if not start.inside_word(): return False
+            start.backward_word_start()
+        end = start.copy()
+        end.forward_word_end()
+        if buffer.iter_has_context_class(start, 'no-spell-check'): return False
+
+        text = buffer.get_text(start, end, False)
+        if len(text) < 2 or any(char.isdigit() for char in text): return False
+        if Spelling.Checker.get_default().check_word(text, -1): return False
+
+        self.word = (start.get_offset(), end.get_offset(), text)
+        return True
 
     def get_corrections(self):
-        section = self.adapter.get_menu_model().get_item_link(0, 'section')
-        return [section.get_item_attribute_value(i, 'label', None).get_string() for i in range(section.get_n_items())]
+        if self.word == None: return []
+        return list(Spelling.Checker.get_default().list_corrections(self.word[2]))[:6]
 
-    def correct(self, word):
-        self.adapter.activate_action('correct', GLib.Variant('s', word))
+    def correct(self, text):
+        if self.word == None: return
+        buffer = self.document.source_buffer
+        start = buffer.get_iter_at_offset(self.word[0])
+        end = buffer.get_iter_at_offset(self.word[1])
+        buffer.begin_user_action()
+        buffer.delete(start, end)
+        buffer.insert(buffer.get_iter_at_offset(self.word[0]), text)
+        buffer.end_user_action()
 
     def add_word(self):
-        self.adapter.activate_action('add', None)
+        if self.word == None: return
+        Spelling.Checker.get_default().add_word(self.word[2])
+        self.adapter.invalidate_all()
 
     def ignore_word(self):
-        self.adapter.activate_action('ignore', None)
+        if self.word == None: return
+        Spelling.Checker.get_default().ignore_word(self.word[2])
+        self.adapter.invalidate_all()
 
 
